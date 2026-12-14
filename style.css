@@ -1,0 +1,234 @@
+:root{color-scheme:light;--bg:#fdfdfc;--ink:#17201f;--muted:#505b58;--line:#dde2dd;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans)}h1,h2,h3,p,dd{margin:0}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:2px solid #154fba;outline-offset:5px}.skip{position:absolute;top:0;left:1rem;transform:translateY(-120%);padding:.5rem 1rem;background:white;z-index:2}.skip:focus{transform:none}
+:root{--page-gutter:clamp(1rem,3vw,3rem)}
+.wrap,.project-inner{width:calc(100% - var(--page-gutter) - var(--page-gutter));margin-inline:auto}.top{padding-block:3.1rem 2.85rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}nav{display:flex;align-items:center;gap:clamp(.65rem,2.4vw,1.5rem);white-space:nowrap}nav a{text-decoration:none;font-size:.925rem}nav a:hover{text-decoration:underline}.nav-pill{background:#141c19;color:white;border-radius:100px;padding:.44rem .92rem}
+.hero{padding-block:.65rem clamp(2.8rem,6vw,4.5rem)}h1{font:400 clamp(.9rem,5.2vw,4.35rem)/1.04 var(--serif);letter-spacing:-.054em;white-space:nowrap}h1 strong{display:inline-block;font:inherit;color:#154f9e;background:#e1eeff;padding:.01em .09em .08em;margin-inline-start:-.09em;margin-top:.09em;border-radius:.06em}.intro{max-width:31rem;margin-top:1.75rem;color:#35403d;font-size:1.075rem}
+.major+.major{margin-top:clamp(4.6rem,9vw,7.2rem)}.section-head{margin-bottom:1.7rem}.section-head h2{display:inline-block;border:1px solid #65706b;border-radius:100px;padding:.25rem .95rem .38rem;font:400 clamp(1.25rem,2.7vw,1.65rem)/1.25 var(--serif);letter-spacing:-.025em}
+.timeline{padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}.timeline li{display:grid;grid-template-columns:11rem minmax(0,1fr) minmax(0,1.45fr);gap:1.1rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:baseline}.timeline h3{font-size:1rem}.job-role{font-weight:600}.job-role+p{color:var(--muted)}
+.footer{margin-top:4.5rem;padding-block:1.2rem 2.2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.9rem}
+@media(max-width:670px){.top{padding-block:1.6rem 2.1rem}.timeline li{grid-template-columns:minmax(0,1fr) auto;gap:.15rem .6rem}.timeline .meta{grid-column:2;grid-row:1;text-align:right}.timeline li>div{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.skills-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem clamp(1rem,3vw,2.5rem);color:var(--muted);line-height:1.75}
+.skills-columns ul{margin:0;padding:0;list-style:none}
+@media (max-width:640px){.skills-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Each project has its own full-bleed palette: background / heading / body. */
+.project--eatmyass{--project-bg:#281d4a;--project-title:#dcff85;--project-text:#f2ecff}
+.project--rockthishell{--project-bg:#8b253e;--project-title:#fff0b0;--project-text:#fff1f4}
+.project--offroad{--project-bg:#253929;--project-title:#e8cf8e;--project-text:#f3f5e9}
+.project--war-after{--project-bg:#17364a;--project-title:#aeeaff;--project-text:#e9f4f8}
+.project--bitter-end{--project-bg:#573026;--project-title:#ffd097;--project-text:#fff1e9}
+
+.project{
+  display:grid;
+  min-height:100vh;
+  min-height:100svh;
+  align-items:center;
+  padding-block:clamp(3rem,8vh,7.5rem);
+  background:var(--project-bg);
+  color:var(--project-text)
+}
+.project-inner{
+  display:grid;
+  grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);
+  align-items:start;
+  column-gap:clamp(2rem,6vw,8rem);
+  row-gap:clamp(.45rem,1.3vw,1.15rem)
+}
+.project-heading{grid-column:1/-1;min-width:0}
+.project-copy,.project-media{min-width:0}
+.project .meta{
+  color:var(--project-text);
+  font-size:.875rem;
+  font-weight:650;
+  letter-spacing:.075em;
+  text-transform:uppercase
+}
+.project h3{
+  color:var(--project-title);
+  font:400 clamp(2.85rem,6.6vw,8.5rem)/.95 var(--serif);
+  letter-spacing:.015em;
+  margin:.16em 0 .24em;
+  text-wrap:balance;
+  overflow-wrap:anywhere
+}
+.project .lead{font-size:clamp(1.075rem,1.55vw,1.4rem);line-height:1.45}
+.project-detail{margin-top:1.2rem;max-width:37rem}
+.project-detail p+p{margin-top:.65rem}
+.tags{padding:0;margin:1.1rem 0 0;list-style:none;display:flex;gap:.35rem .85rem;flex-wrap:wrap}
+.tags li{padding:0;font-size:.875rem;overflow-wrap:anywhere}
+.project a:focus-visible{outline-color:var(--project-title)}
+.project-media{display:grid;gap:clamp(.65rem,2vh,1.25rem)}
+.project-media figure{margin:0;min-width:0}
+.project-media iframe,.project-media img{border:0;display:block;width:100%;height:auto;aspect-ratio:16/9;background:#17171b}
+.project-media iframe{border-radius:0}
+.project-media img{object-fit:contain;aspect-ratio:auto}
+.project-media figcaption{padding-top:.45rem;font-size:.875rem}
+.project-media--two figure+figure{width:63%;justify-self:end}
+@media(min-width:861px) and (max-height:740px){
+  .project{padding-block:3rem}
+  .project-media--two figure+figure{width:48%}
+}
+@media(max-width:860px){
+  .project-inner{grid-template-columns:minmax(0,1fr)}
+  .project-media{margin-top:1rem}
+  .project h3{font-size:clamp(2.75rem,9.5vw,5.75rem)}
+  .project-media--two figure+figure{width:100%}
+}
+
+/* One canvas for the entire viewport. The project sections do not paint a second background. */
+html[data-scroll-palette] {
+  --palette-transition:480ms cubic-bezier(.4,0,.2,1);
+  background-color:var(--scroll-bg,var(--bg));
+  transition:background-color var(--palette-transition)
+}
+html[data-scroll-palette] body {
+  background:transparent;
+  color:var(--scroll-text,var(--ink));
+  transition:color var(--palette-transition)
+}
+html[data-scroll-palette] .project {background:transparent;color:inherit}
+html[data-scroll-palette] .project h3 {
+  color:var(--scroll-title,var(--ink));
+  transition:color var(--palette-transition)
+}
+html[data-scroll-palette] .project .meta {color:inherit}
+html[data-scroll-palette] :is(.intro,.skills-columns,.job-role+p,.footer) {
+  color:var(--scroll-text,var(--muted));
+  transition:color var(--palette-transition)
+}
+html[data-scroll-palette] .section-head h2 {
+  border-color:var(--scroll-text,#65706b);
+  transition:border-color var(--palette-transition)
+}
+html[data-scroll-palette] a:focus-visible {outline-color:var(--scroll-title,#154fba)}
+
+.top-actions{margin-inline-start:auto;display:flex;align-items:center;justify-content:flex-end;column-gap:clamp(.65rem,2.4vw,1.5rem);row-gap:.55rem;flex-wrap:wrap}
+.language-switch{display:inline-flex;flex:none;gap:.12rem;padding:.1rem;border:1px solid var(--line);border-radius:100px;white-space:nowrap}
+.language-switch a,.language-switch span{display:inline-grid;place-items:center;min-height:1.75rem;min-width:1.8rem;border-radius:100px;font-size:.875rem;line-height:1}
+.language-switch a{text-decoration:none}
+.language-switch a:hover{text-decoration:underline}
+.language-switch [aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:415px){.top{align-items:flex-start}.top-actions{min-height:2.8rem}}
+
+/* Inter is bundled locally and covers Latin and Cyrillic. */
+@font-face {
+  font-family: Inter;
+  src: url("InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: var(--sans);
+}
+h1,.section-head h2,.project h3,.timeline h3 {font-weight:600}
+body {font-weight:400}
+
+/* Single-line project titles span both columns, above their media. */
+.project-inner{container-type:inline-size}
+.project h3{
+  --title-fit:11.6cqi;
+  width:max-content;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  text-wrap:nowrap;
+  text-transform:uppercase;
+  font-size:min(clamp(2.85rem,6.6vw,8.5rem),var(--title-fit));
+}
+.project--eatmyass h3{--title-fit:10.2cqi}
+.project--offroad h3{--title-fit:9.6cqi}
+@media(max-width:860px){
+  .project h3{font-size:min(clamp(2.75rem,9.5vw,5.75rem),var(--title-fit))}
+}
+
+/* Fixed gradient over the active project color, softer on the neutral page. */
+html[data-scroll-palette] body{isolation:isolate}
+html[data-scroll-palette] body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:1;
+  transition:opacity var(--palette-transition);
+  background:
+    radial-gradient(ellipse at 86% 12%, rgb(255 255 255 / .20), transparent 72%),
+    linear-gradient(155deg, transparent 31%, rgb(0 0 0 / .24));
+}
+html[data-scroll-palette="intro"] body::before{opacity:.23}
+@media(forced-colors:active){
+  html[data-scroll-palette] body::before{display:none}
+}
+
+#skills-heading,#experience-heading{border:0;border-radius:0;padding:0}
+
+.visually-hidden{
+  position:absolute;
+  inline-size:1px;
+  block-size:1px;
+  padding:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+#experience-heading{
+  font-size:clamp(2rem,4.2vw,4rem);
+  line-height:1.04;
+  letter-spacing:.015em;
+  text-transform:uppercase;
+}
+
+#skills + #projects{margin-top:clamp(7rem,15vw,12rem)}
+
+/* The character is a noninteractive background, separate from the page grid. */
+body{position:relative;isolation:isolate}
+body > header,body > main,body > footer{position:relative;z-index:1}
+.character-rail{
+  --character-width:min(78vw,61rem);
+  --character-top:calc(var(--character-width) * .6118568233);
+  --character-feet:calc(var(--character-width) * .1241610738);
+  position:absolute;
+  z-index:0;
+  inset-block:var(--character-start,100%) 0;
+  inset-inline:0;
+  margin-inline:auto;
+  inline-size:var(--character-width);
+  opacity:.22;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+}
+/* Three fixed boundaries prevent the middle strip from extending the document. */
+.character-rail > *{position:absolute;inset-inline:0;display:block}
+.character-top{inset-block-start:0;inline-size:100%;block-size:var(--character-top)}
+.character-legs{
+  inset-block:var(--character-top) var(--character-feet);
+  background:url("legs.webp?v=tpose-matte") center / 100% 100% no-repeat;
+}
+.character-feet{inset-block-end:0;inline-size:100%;block-size:var(--character-feet)}
+
+.character-top img{display:block;width:100%;height:100%}
+.character-top .pose-half{display:none}
+.character-top.has-entry-pose img{visibility:hidden}
+.character-top.has-entry-pose .pose-half{
+  display:block;
+  position:absolute;
+  inset-block:0;
+  width:50%;
+  background-image:url("entry-poses.webp");
+  background-repeat:no-repeat;
+  background-size:200% 800%;
+}
+.pose-half--right{left:0;background-position:0 var(--right-pose,0%)}
+.pose-half--left{right:0;background-position:100% var(--left-pose,0%)}
+
+@media (max-width:640px){.character-rail{--character-width:90vw;opacity:.16}}
+@media(forced-colors:active){.character-rail{display:none}}
+
+/* Keep the navigation position after removing the old logo. */
+.top-actions{min-height:3.6rem}
+@media (max-width:670px){.top-actions{min-height:2.8rem}}
