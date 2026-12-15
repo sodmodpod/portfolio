@@ -155,8 +155,8 @@ html[data-scroll-palette] body::before{
   opacity:1;
   transition:opacity var(--palette-transition);
   background:
-    radial-gradient(ellipse at 86% 12%, rgb(255 255 255 / .20), transparent 72%),
-    linear-gradient(155deg, transparent 31%, rgb(0 0 0 / .24));
+    radial-gradient(ellipse at 86% 12%, rgb(255 255 255 / .08), transparent 72%),
+    linear-gradient(155deg, transparent 31%, rgb(0 0 0 / .09));
 }
 html[data-scroll-palette="intro"] body::before{opacity:.23}
 @media(forced-colors:active){
