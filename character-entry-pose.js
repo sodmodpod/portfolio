@@ -30,8 +30,9 @@
   const key = 'portfolio-entry-pose-v1';
   const position = index => `${100 * index / (count - 1)}%`;
   let current = '';
-  let currentHead = 2;
-  const headCount = 5;
+  let currentHead = 4;
+  const headCount = 9;
+  const pitchFor = index => Math.floor(index / 3);
   const armAtlas = new Image();
   const headAtlas = new Image();
   const artwork = document.createElement('canvas');
@@ -46,7 +47,7 @@
     ctx.clearRect(0, 0, 894, 547);
     ctx.drawImage(armAtlas, 0, right * 547, 447, 547, 0, 0, 447, 547);
     ctx.drawImage(armAtlas, 447, left * 547, 447, 547, 447, 0, 447, 547);
-    if (currentHead !== 2) {
+    if (currentHead !== 4) {
       ctx.save();
       // Confine the patch to hair, face and neck; retain the independently posed arms.
       ctx.beginPath();
@@ -60,6 +61,7 @@
     if (!artwork.isConnected) top.append(artwork);
     top.classList.add('has-head-pose');
     top.dataset.headPose = String(currentHead);
+    top.dataset.headPitch = String(pitchFor(currentHead));
   }
   function syncArtwork() {
     const [left, right] = current.split(':').map(Number);
@@ -72,7 +74,7 @@
     const bytes = crypto.getRandomValues(new Uint8Array(4));
     const [previousLeft, previousRight, previousHead] = previous.split(/[:,]/).map(Number);
     currentHead = bytes[3] % headCount;
-    if (currentHead === previousHead) currentHead = (currentHead + 1 + bytes[2] % (headCount - 1)) % headCount;
+    if (pitchFor(currentHead) === pitchFor(previousHead)) currentHead = (currentHead + 3 + 3 * (bytes[2] % 2)) % headCount;
     const left = bytes[0] % count;
     let right = bytes[1] % count;
     // A repeat visit must look different, even if both random picks repeat.
@@ -89,6 +91,6 @@
   armAtlas.onload = () => { top.classList.add('has-entry-pose'); syncArtwork(); };
   headAtlas.onload = syncArtwork;
   armAtlas.src = 'entry-poses.webp';
-  headAtlas.src = 'head-poses.webp';
+  headAtlas.src = 'head-poses-xy.webp';
   window.addEventListener('pageshow', event => { if (event.persisted) choosePose(); });
 })();
