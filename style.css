@@ -187,8 +187,9 @@ html[data-scroll-palette="intro"] body::before{opacity:.23}
 /* The character is a noninteractive background, separate from the page grid. */
 body{position:relative;isolation:isolate;overflow-x:clip}
 body > header,body > main,body > footer{position:relative;z-index:1}
+.character-window{position:absolute;inset:0;z-index:0;overflow:hidden;contain:paint;pointer-events:none}
 .character-rail{
-  --character-width:min(90vw,70rem);
+  --character-width:min(90%,70rem);
   --character-top:calc(var(--character-width) * .6118568233);
   --character-feet:calc(var(--character-width) * .1241610738);
   position:absolute;
@@ -227,8 +228,8 @@ body > header,body > main,body > footer{position:relative;z-index:1}
 .pose-half--right{left:0;background-position:0 var(--right-pose,0%)}
 .pose-half--left{right:0;background-position:100% var(--left-pose,0%)}
 
-@media (max-width:640px){.character-rail{--character-width:100vw;opacity:.16}}
-@media(forced-colors:active){.character-rail{display:none}}
+@media (max-width:640px){.character-rail{--character-width:100%;opacity:.16}}
+@media(forced-colors:active){.character-window{display:none}}
 
 /* Keep the navigation position after removing the old logo. */
 .top-actions{min-height:3.6rem}
