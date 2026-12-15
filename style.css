@@ -189,16 +189,15 @@ body{position:relative;isolation:isolate;overflow-x:clip}
 body > header,body > main,body > footer{position:relative;z-index:1}
 .character-window{position:absolute;inset:0;z-index:0;overflow:hidden;contain:paint;pointer-events:none}
 .character-rail{
-  --character-width:min(90vw,70rem);
+  --character-width:min(103.5vw,80.5rem);
   --character-top:calc(var(--character-width) * .6118568233);
   --character-feet:calc(var(--character-width) * .1241610738);
   position:absolute;
   z-index:0;
   inset-block:var(--character-start,100%) 0;
-  inset-inline:0;
-  margin-inline:auto;
+  inset-inline-start:50%;
   inline-size:var(--character-width);
-  transform:translateX(30vw);
+  transform:translateX(calc(-50% + 30vw));
   opacity:.22;
   overflow:hidden;
   pointer-events:none;
@@ -228,7 +227,7 @@ body > header,body > main,body > footer{position:relative;z-index:1}
 .pose-half--right{left:0;background-position:0 var(--right-pose,0%)}
 .pose-half--left{right:0;background-position:100% var(--left-pose,0%)}
 
-@media (max-width:640px){.character-rail{--character-width:100vw;opacity:.16}}
+@media (max-width:640px){.character-rail{--character-width:115vw;opacity:.16}}
 @media(forced-colors:active){.character-window{display:none}}
 
 /* Keep the navigation position after removing the old logo. */
