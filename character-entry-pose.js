@@ -33,35 +33,41 @@
   let currentHead = 4;
   const headCount = 9;
   const pitchFor = index => Math.floor(index / 3);
-  const armAtlas = new Image();
-  const headAtlas = new Image();
+  const arms = [new Image(), new Image()];
+  const heads = new Image();
+  const W = 1788, H = 1094, headW = 530, headH = 432, headX = 630;
   const artwork = document.createElement('canvas');
-  // Use the same dimensions and arm frames as the existing entry-pose artwork.
   artwork.className = 'character-entry-artwork';
-  artwork.width = 894;
-  artwork.height = 547;
+  artwork.width = W;
+  artwork.height = H;
   const ctx = artwork.getContext('2d');
 
+  function half(index, x) {
+    const frame = index % 4;
+    ctx.drawImage(arms[Math.floor(index / 4)], (frame % 2) * W + x,
+      Math.floor(frame / 2) * H, W / 2, H, x, 0, W / 2, H);
+  }
   function drawEntryArtwork(left, right) {
-    if (!ctx || !armAtlas.naturalWidth || !headAtlas.naturalWidth) return;
-    ctx.clearRect(0, 0, 894, 547);
-    ctx.drawImage(armAtlas, 0, right * 547, 447, 547, 0, 0, 447, 547);
-    ctx.drawImage(armAtlas, 447, left * 547, 447, 547, 447, 0, 447, 547);
-    if (currentHead !== 4) {
+    if (!ctx || !arms[Math.floor(left / 4)].naturalWidth || !arms[Math.floor(right / 4)].naturalWidth) return;
+    ctx.clearRect(0, 0, W, H);
+    half(right, 0);
+    half(left, W / 2);
+    if (currentHead !== 4 && heads.naturalWidth) {
       ctx.save();
-      // Confine the patch to hair, face and neck; retain the independently posed arms.
       ctx.beginPath();
-      ctx.moveTo(350, 0); ctx.lineTo(547, 0); ctx.lineTo(547, 135);
-      ctx.lineTo(485, 186); ctx.lineTo(410, 186); ctx.lineTo(350, 135);
+      ctx.moveTo(700, 0); ctx.lineTo(1094, 0); ctx.lineTo(1094, 270);
+      ctx.lineTo(970, 372); ctx.lineTo(820, 372); ctx.lineTo(700, 270);
       ctx.closePath(); ctx.clip();
-      ctx.clearRect(315, 0, 265, 216);
-      ctx.drawImage(headAtlas, 0, currentHead * 216, 265, 216, 315, 0, 265, 216);
+      ctx.clearRect(headX, 0, headW, headH);
+      ctx.drawImage(heads, (currentHead % 3) * headW, Math.floor(currentHead / 3) * headH,
+        headW, headH, headX, 0, headW, headH);
       ctx.restore();
     }
     if (!artwork.isConnected) top.append(artwork);
     top.classList.add('has-head-pose');
-    top.dataset.headPose = String(currentHead);
-    top.dataset.headPitch = String(pitchFor(currentHead));
+    const displayedHead = heads.naturalWidth ? currentHead : 4;
+    top.dataset.headPose = String(displayedHead);
+    top.dataset.headPitch = String(pitchFor(displayedHead));
   }
   function syncArtwork() {
     const [left, right] = current.split(':').map(Number);
@@ -88,9 +94,8 @@
   }
 
   choosePose();
-  armAtlas.onload = () => { top.classList.add('has-entry-pose'); syncArtwork(); };
-  headAtlas.onload = syncArtwork;
-  armAtlas.src = 'entry-poses.webp';
-  headAtlas.src = 'head-poses-xy.webp';
+  arms.forEach((image, i) => { image.onload = syncArtwork; image.src = `character-arms-hd-${i}.webp`; });
+  heads.onload = syncArtwork;
+  heads.src = 'character-heads-hd.webp';
   window.addEventListener('pageshow', event => { if (event.persisted) choosePose(); });
 })();
