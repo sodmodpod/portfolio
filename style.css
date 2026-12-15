@@ -185,7 +185,7 @@ html[data-scroll-palette="intro"] body::before{opacity:.23}
 #skills + #projects{margin-top:clamp(7rem,15vw,12rem)}
 
 /* The character is a noninteractive background, separate from the page grid. */
-body{position:relative;isolation:isolate}
+body{position:relative;isolation:isolate;overflow-x:clip}
 body > header,body > main,body > footer{position:relative;z-index:1}
 .character-rail{
   --character-width:min(90vw,70rem);
@@ -197,6 +197,7 @@ body > header,body > main,body > footer{position:relative;z-index:1}
   inset-inline:0;
   margin-inline:auto;
   inline-size:var(--character-width);
+  transform:translateX(clamp(1.25rem,6vw,6rem));
   opacity:.22;
   overflow:hidden;
   pointer-events:none;
