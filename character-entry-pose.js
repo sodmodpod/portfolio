@@ -70,14 +70,14 @@
     let previous = current;
     try { previous = sessionStorage.getItem(key) || previous; } catch {}
     const bytes = crypto.getRandomValues(new Uint8Array(4));
-    const [previousLeft, previousRight, previousHead] = previous.split(':').map(Number);
+    const [previousLeft, previousRight, previousHead] = previous.split(/[:,]/).map(Number);
     currentHead = bytes[3] % headCount;
     if (currentHead === previousHead) currentHead = (currentHead + 1 + bytes[2] % (headCount - 1)) % headCount;
     const left = bytes[0] % count;
     let right = bytes[1] % count;
     // A repeat visit must look different, even if both random picks repeat.
-    if (`${left},${right}` === previous) right = (right + 1 + bytes[2] % (count - 1)) % count;
-    current = `${left},${right}`;
+    if (left === previousLeft && right === previousRight) right = (right + 1 + bytes[2] % (count - 1)) % count;
+    current = `${left}:${right}:${currentHead}`;
     try { sessionStorage.setItem(key, current); } catch {}
     top.style.setProperty('--left-pose', position(left));
     top.style.setProperty('--right-pose', position(right));
