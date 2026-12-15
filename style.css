@@ -245,3 +245,32 @@ body > header,body > main,body > footer{position:relative;z-index:1}
 
 .hero-facts h2{font-size:clamp(.95rem,1.4vw,1.125rem)}
 .hero-facts p,.hero-contacts{font-size:clamp(1rem,1.35vw,1.15rem)}
+
+/* Vertical spacing for the portfolio, without changing its shared side gutters. */
+.hero{padding-block-end:clamp(3.75rem,8vw,6rem)}
+.intro{margin-top:clamp(2rem,4vw,2.75rem)}
+.hero-facts{margin-top:2rem;gap:1.55rem}
+.hero-facts h2{margin-bottom:.55rem}
+.hero-contacts{row-gap:.65rem;column-gap:1.35rem}
+.section-head{margin-bottom:clamp(2rem,3.8vw,3rem)}
+.skills-columns{row-gap:1.85rem}
+.skills-columns ul{display:grid;align-content:start;gap:.38rem}
+#skills + #projects{margin-top:clamp(8rem,16vw,14rem)}
+.project{padding-block:clamp(4.5rem,10svh,8.5rem)}
+.project-inner{row-gap:clamp(1.05rem,2vw,2rem)}
+.project-heading .meta + h3{margin-top:.25em}
+.project-copy .lead{line-height:1.55}
+.project-detail{margin-top:1.7rem}
+.project-detail p+p{margin-top:1.05rem}
+.tags{margin-top:1.55rem;row-gap:.6rem}
+.project-media figcaption{padding-top:.7rem}
+#projects + #experience{margin-top:clamp(6rem,11vw,10rem)}
+.timeline li{padding-block:1.45rem}
+.job-role+p{margin-top:.36rem}
+.footer{margin-top:clamp(4.75rem,8vw,7.5rem)}
+@media(max-width:860px){
+  .project-media{margin-top:.6rem}
+}
+@media(max-width:670px){
+  .timeline li{row-gap:.5rem}
+}
