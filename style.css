@@ -197,7 +197,7 @@ body > header,body > main,body > footer{position:relative;z-index:1}
   inset-inline:0;
   margin-inline:auto;
   inline-size:var(--character-width);
-  transform:translateX(clamp(1.25rem,6vw,6rem));
+  transform:translateX(clamp(2rem,10vw,10rem));
   opacity:.22;
   overflow:hidden;
   pointer-events:none;
