@@ -245,8 +245,10 @@ body > header,body > main,body > footer{position:relative;z-index:1}
 .character-entry-artwork{position:absolute;inset:0;display:block;width:100%;height:100%}
 .character-top.has-head-pose .pose-half{display:none}
 
-.hero h1{font-size:clamp(2rem,8.5vw,6.4rem);white-space:normal}
-.hero-role{font-size:clamp(1.3rem,4vw,3rem)}
+.hero{--hero-display-size:clamp(2rem,8.5vw,6.4rem)}
+.hero h1,.hero-role{font-size:var(--hero-display-size)}
+.hero h1{white-space:normal}
+.hero-role{line-height:1.04;letter-spacing:-.054em}
 .hero .intro{font-size:clamp(1.125rem,1.7vw,1.35rem)}
 .hero-facts h2{font-size:clamp(.95rem,1.4vw,1.125rem)}
 .hero-facts p,.hero-contacts{font-size:clamp(1rem,1.35vw,1.15rem)}
