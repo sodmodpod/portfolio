@@ -197,7 +197,7 @@ body > header,body > main,body > footer{position:relative;z-index:1}
   inset-block:var(--character-start,100%) 0;
   inset-inline-start:50%;
   inline-size:var(--character-width);
-  transform:translateX(-50%);
+  transform:translateX(calc(-50% + 30vw));
   opacity:.22;
   overflow:hidden;
   pointer-events:none;
