@@ -57,7 +57,7 @@
 .project-detail{margin-top:1.2rem;max-width:37rem}
 .project-detail p+p{margin-top:.65rem}
 .tags{padding:0;margin:1.1rem 0 0;list-style:none;display:flex;gap:.35rem .85rem;flex-wrap:wrap}
-.tags li{padding:0;font-size:.875rem;overflow-wrap:anywhere}
+.tags li{padding:0;font-size:.875rem;font-style:italic;overflow-wrap:anywhere}
 .project a:focus-visible{outline-color:var(--project-title)}
 .project-media{display:grid;gap:clamp(.65rem,2vh,1.25rem)}
 .project-media figure{margin:0;min-width:0}
